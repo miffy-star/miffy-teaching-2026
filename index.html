@@ -5384,7 +5384,7 @@ window.addEventListener('message', function(e){
 
 
 <!-- ════════ U06 課文逐段精讀・翻譯・每段重點・英檢提問 ＆ 段考抓題 ════════ -->
-<details class="stg reading-unit-card" id="unit-card-U06" open style="margin-bottom:24px;border:3px solid #1D4ED8;border-radius:16px;background:#F8FAFC;box-shadow:0 6px 20px rgba(29,78,216,0.08);overflow:hidden">
+<details class="stg reading-unit-card" id="unit-card-U06" style="margin-bottom:24px;border:3px solid #1D4ED8;border-radius:16px;background:#F8FAFC;box-shadow:0 6px 20px rgba(29,78,216,0.08);overflow:hidden">
 <summary class="st" style="background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 60%,#1D4ED8 100%);color:#FFFBEB;padding:16px 22px;font-size:22px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
   <span style="font-size:26px">📖</span>
   <span>高一 U06 塑膠的真實代價（The Real Price of Plastic）課文英漢精讀</span>
@@ -22772,8 +22772,11 @@ function switchStageLeftMode(mode) {
       var pinLabel = isPinned ? '📌 本週進度' : '📌 釘選';
       var pinBg = isPinned ? '#DC2626;color:#FFFFFF;' : '#F1F5F9;color:#475569;';
 
+      var vocabBtn = (currentGrade === 'g7' || currentGrade === 'g8' || currentGrade === 'g10')
+        ? '<button onclick="jumpToVocabSupplement(\'' + currentGrade + '\', \'' + item.code + '\')" style="background:#FEF3C7;color:#92400E;border:1.5px solid #F59E0B;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:900;cursor:pointer;">📝 單字補充</button>'
+        : '';
       var jumpBtn = item.unit_jump
-        ? '<button onclick="jumpToUnitReading(\'' + item.unit_jump + '\')" style="background:#EFF6FF;color:#1D4ED8;border:1.5px solid #93C5FD;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:800;cursor:pointer;">⚡ 抓題</button>'
+        ? '<button onclick="jumpToUnitReading(\'' + item.unit_jump + '\')" style="background:#EFF6FF;color:#1D4ED8;border:1.5px solid #93C5FD;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:800;cursor:pointer;">⚡ 課文抓題</button>'
         : '';
 
       html +=
@@ -22787,13 +22790,47 @@ function switchStageLeftMode(mode) {
           '</div>' +
           '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
             '<a href="' + kamiHref + '" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;background:linear-gradient(135deg,#059669,#047857);color:#FFFFFF;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:900;box-shadow:0 2px 6px rgba(5,150,105,0.28);">🖍️ 用 Kami 開啟</a>' +
-            '<a href="' + pdfHref + '" target="_blank" rel="noopener" style="text-decoration:none;background:#FEF3C7;color:#92400E;border:1.5px solid #F59E0B;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:800;">📄 PDF</a>' +
+            '<a href="' + pdfHref + '" target="_blank" rel="noopener" style="text-decoration:none;background:#F1F5F9;color:#334155;border:1.5px solid #CBD5E1;border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:800;">📄 PDF</a>' +
+            vocabBtn +
             jumpBtn +
           '</div>' +
         '</div>';
     });
     grid.innerHTML = html;
   }
+
+
+  window.jumpToVocabSupplement = function(gradeKey, code) {
+    var tabBtn = document.querySelector('.tabs button[onclick*="\'' + gradeKey + '\'"]');
+    if (tabBtn && typeof sw === 'function') {
+      sw(gradeKey, tabBtn);
+    }
+    var container = document.getElementById('t-' + gradeKey);
+    if (!container) return;
+    var detailsList = container.querySelectorAll('details.lb');
+    for (var i = 0; i < detailsList.length; i++) {
+      var sum = detailsList[i].querySelector('summary.ls');
+      if (sum && sum.textContent.indexOf(code + ' —') !== -1) {
+        detailsList[i].open = true;
+        // Also open the 1️⃣ Vocabulary inner details
+        var stgs = detailsList[i].querySelectorAll('details.stg');
+        var targetVocab = null;
+        for (var j = 0; j < stgs.length; j++) {
+          var st = stgs[j].querySelector('summary.st');
+          if (st && st.textContent.indexOf('Vocabulary') !== -1) {
+            stgs[j].open = true;
+            targetVocab = stgs[j];
+            break;
+          }
+        }
+        var scrollTarget = targetVocab || detailsList[i];
+        scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollTarget.style.outline = '4px solid #F59E0B';
+        setTimeout((function(el){ return function(){ el.style.outline = 'none'; }; })(scrollTarget), 2200);
+        return;
+      }
+    }
+  };
 
   window.toggleKamiHubBody = function(btn) {
     var body = document.getElementById('kami-hub-body');
