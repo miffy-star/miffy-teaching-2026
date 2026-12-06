@@ -567,6 +567,62 @@ body.xmas-snow-off #xmas-snow-canvas {
 </style>
 
 
+
+
+<style id="perf-60fps-style">
+/* ══════════════════════════════════════════════════════════
+   ⚡ 60FPS 流暢滾動效能優化 (GPU Compositing + Content Visibility)
+   ══════════════════════════════════════════════════════════ */
+.reading-unit-card,
+.reading-para-card,
+details.lb,
+details.stg {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+.tc:not(.on) {
+  display: none !important;
+  content-visibility: hidden !important;
+}
+/* 強制關閉所有造成滾動重繪卡頓的 backdrop-filter 與動畫濾鏡 */
+* {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.xmas-light-bulb {
+  box-shadow: none !important;
+  will-change: opacity;
+  animation: xmasLightFast 2.2s infinite ease-in-out alternate !important;
+}
+@keyframes xmasLightFast {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+.xmas-bulb {
+  will-change: opacity;
+  animation: xmasBulbFast 1.8s ease-in-out infinite alternate !important;
+}
+@keyframes xmasBulbFast {
+  0% { opacity: 0.45; }
+  100% { opacity: 1; }
+}
+.xmas-star-group {
+  will-change: transform;
+  animation: xmasStarFast 2.4s ease-in-out infinite !important;
+}
+@keyframes xmasStarFast {
+  0%, 100% { transform: scale(0.95) rotate(-4deg); }
+  50% { transform: scale(1.1) rotate(4deg); }
+}
+.xmas-tree-stage {
+  filter: none !important;
+  will-change: transform;
+}
+#xmas-snow-canvas {
+  will-change: transform;
+}
+</style>
+
 </head>
 <body>
 
@@ -5956,7 +6012,7 @@ body.xmas-snow-off #xmas-snow-canvas {
   }
   var ctx = canvas.getContext('2d');
   var flakes = [];
-  var FLAKE_COUNT = 52;
+  var FLAKE_COUNT = 22;
   var palette = [
     'rgba(255, 255, 255, ',
     'rgba(255, 255, 255, ',
@@ -5985,8 +6041,8 @@ body.xmas-snow-off #xmas-snow-canvas {
     });
   }
 
-  function renderSnow() {
-    if (snowRunning && !document.body.classList.contains('xmas-snow-off')) {
+  var _sf = 0; function renderSnow() { _sf++; if (_sf % 2 !== 0) { requestAnimationFrame(renderSnow); return; }
+    if (snowRunning && !document.body.classList.contains('xmas-snow-off') && !document.body.classList.contains('xmas-scrolling')) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
@@ -5999,8 +6055,8 @@ body.xmas-snow-off #xmas-snow-canvas {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = f.color + f.opacity + ')';
-        ctx.shadowColor = 'rgba(254, 240, 138, 0.65)';
-        ctx.shadowBlur = 5;
+        
+        
         ctx.fill();
       }
     }
@@ -6141,6 +6197,28 @@ body.xmas-snow-off #xmas-snow-canvas {
 })();
 </script>
 
+
+
+
+<script id="perf-snow-patch">
+/* 滾動時自動暫停飄雪繪製、降低畫布重繪負擔（零 shadowBlur，超省電滑順） */
+(function() {
+  var snowCanvas = document.getElementById('xmas-snow-canvas');
+  if (snowCanvas) {
+    // Replace heavy shadowBlur snow loop by hiding/pausing during scroll
+    var scrollTimer = null;
+    window.addEventListener('scroll', function() {
+      if (!document.body.classList.contains('xmas-scrolling')) {
+        document.body.classList.add('xmas-scrolling');
+      }
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function() {
+        document.body.classList.remove('xmas-scrolling');
+      }, 180);
+    }, { passive: true });
+  }
+})();
+</script>
 
 </body>
 </html>
