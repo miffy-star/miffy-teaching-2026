@@ -1633,6 +1633,64 @@ window.addEventListener('message', function(e){
 
 <button style="border-radius:0;font-weight:900;font-size:20px;padding:10px 18px;background:#2a2a2a;color:#FFF8F0;border-bottom:5px solid transparent" class="tab" onclick="sw('tu',this)">📻 輔導課</button>
 </div>
+
+
+<!-- KAMI_COMMAND_CENTER_V1 -->
+<section id="kami-command-center" class="no-print" style="max-width:1360px;margin:16px auto 12px;padding:0 16px;">
+  <div style="background:linear-gradient(135deg,#FFFFFF 0%,#FFFBEB 55%,#FEF2F2 100%);border:3px solid #DC2626;border-radius:20px;padding:18px 22px;box-shadow:0 8px 26px rgba(185,28,28,0.12);position:relative;overflow:hidden;">
+    
+    <!-- 頂部標題與課堂三寶工具 -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;border-bottom:2px dashed #F59E0B;padding-bottom:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="web_photos/chibi/miffy_walk.png" alt="" onerror="this.style.display='none'" style="width:48px;height:48px;border-radius:50%;border:2.5px solid #DC2626;background:#FFFBEB;color:transparent;flex-shrink:0;">
+        <div>
+          <div style="font-size:20px;font-weight:900;color:#991B1B;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>🎯 今日上課中控台（1 秒直開 Kami 課本 PDF）</span>
+            <span style="background:linear-gradient(135deg,#059669,#047857);color:#FFFFFF;font-size:12px;padding:3px 10px;border-radius:999px;">對齊學生頁碼 × 畫筆即寫</span>
+          </div>
+          <div style="font-size:13.5px;color:#475569;font-weight:600;margin-top:2px;">
+            點「🖍️ 用 Kami 開啟」直接帶筆上課；點「📌」可把本週進度釘選在最前面！
+          </div>
+        </div>
+      </div>
+
+      <!-- 課堂必備小工具：倒數計時器 ＋ 隨機抽籤 -->
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:inline-flex;align-items:center;gap:5px;background:#ECFDF5;border:2px solid #059669;border-radius:12px;padding:5px 10px;">
+          <span style="font-size:13px;font-weight:900;color:#065F46;">⏱️ 計時</span>
+          <span id="hub-timer-display" style="font-family:monospace;font-size:17px;font-weight:900;color:#991B1B;min-width:52px;text-align:center;">03:00</span>
+          <button onclick="hubStartTimer(60)" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:800;cursor:pointer;">1分</button>
+          <button onclick="hubStartTimer(180)" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:800;cursor:pointer;">3分</button>
+          <button onclick="hubStartTimer(300)" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:800;cursor:pointer;">5分</button>
+          <button onclick="hubStopTimer()" style="background:#DC2626;color:#fff;border:none;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:800;cursor:pointer;">停</button>
+        </div>
+
+        <div style="display:inline-flex;align-items:center;gap:6px;background:#FEF3C7;border:2px solid #F59E0B;border-radius:12px;padding:5px 10px;">
+          <button onclick="hubPickSeat()" style="background:linear-gradient(135deg,#D97706,#B91C1C);color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:900;cursor:pointer;">🎲 抽座號</button>
+          <span id="hub-seat-result" style="font-size:16px;font-weight:900;color:#92400E;min-width:46px;text-align:center;">-- 號</span>
+        </div>
+
+        <button onclick="toggleKamiHubBody(this)" style="background:#F1F5F9;color:#334155;border:1.5px solid #CBD5E1;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;">🔼 收合中控台</button>
+      </div>
+    </div>
+
+    <div id="kami-hub-body">
+      <!-- 班級快速選擇列 -->
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <span style="font-size:14px;font-weight:900;color:#0F172A;">選擇這節課班級：</span>
+        <button class="khub-grade-btn" data-g="g7" onclick="selectKamiGrade('g7')" style="padding:6px 14px;border-radius:999px;border:2px solid #93C5FD;background:#EFF6FF;color:#1E40AF;font-weight:900;font-size:14px;cursor:pointer;">🟦 國一南一</button>
+        <button class="khub-grade-btn" data-g="g8" onclick="selectKamiGrade('g8')" style="padding:6px 14px;border-radius:999px;border:2px solid #6EE7B7;background:#ECFDF5;color:#065F46;font-weight:900;font-size:14px;cursor:pointer;">🟩 國二康軒</button>
+        <button class="khub-grade-btn active" data-g="g10" onclick="selectKamiGrade('g10')" style="padding:6px 14px;border-radius:999px;border:2px solid #F59E0B;background:linear-gradient(135deg,#F59E0B,#DC2626);color:#FFFFFF;font-weight:900;font-size:14px;cursor:pointer;">🟧 高一三民</button>
+        <button class="khub-grade-btn" data-g="g12" onclick="selectKamiGrade('g12')" style="padding:6px 14px;border-radius:999px;border:2px solid #C4B5FD;background:#F5F3FF;color:#6B21A8;font-weight:900;font-size:14px;cursor:pointer;">🟣 高三解析英語</button>
+      </div>
+
+      <!-- 動態課次按鈕網格 -->
+      <div id="kami-lessons-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;"></div>
+    </div>
+  </div>
+</section>
+<!-- END KAMI_COMMAND_CENTER_V1 -->
+
 <div class="sbox no-print"><input type="text" placeholder="🔍 搜尋單字..." oninput="fv(this.value)"></div>
 <div id="fo" class="fo"><div id="fi" class="av av-xl"></div><div class="ft" id="fxt"></div></div>
 <div id="t-g7" class="tc" style="display:none"><div style="padding:10px 16px"><h2 style="font-size:28px;color:#1e40af"><span class="av av-m av-heart" role="img"></span> 國一上 英語 — 南一版（199 字）</h2></div><details class="lb" open><summary class="ls"><span class="lt">📚 課本 PDF 總覽（點即開啟）</span><span>▼</span></summary><div class="lbd">
@@ -22569,3 +22627,191 @@ function switchStageLeftMode(mode) {
   }
 }
 </script>
+
+<script id="kami-command-center-script">
+/* ══════════════════════════════════════════════════════════
+   🎯 今日上課中控台 Controller (Kami 1-Click + Pin + Timer + Picker)
+   ══════════════════════════════════════════════════════════ */
+(function() {
+  var DATA = {"g7": {"label": "🟦 國一南一（L1–L6）", "color": "#1D4ED8", "lessons": [{"id": "g7_L1", "code": "L1", "title": "國一 L1 課本", "drive_id": "1OBM9mRqybHjWKULibRQgtMh_b8yH-jUX", "local": "pdf/g7_L1.pdf"}, {"id": "g7_L2", "code": "L2", "title": "國一 L2 課本", "drive_id": "1MMWzZBgGOff_KQxR-_Z4EhqpCJbLM-dE", "local": "pdf/g7_L2.pdf"}, {"id": "g7_L3", "code": "L3", "title": "國一 L3 課本", "drive_id": "1IOJk_wEbDR3NyVvDCNrjZ6y9y-OJ2-Wh", "local": "pdf/g7_L3.pdf"}, {"id": "g7_L4", "code": "L4", "title": "國一 L4 課本", "drive_id": "1APEi7WtN3GH2-Cqxtz44ZQHciHStzJ0b", "local": "pdf/g7_L4.pdf"}, {"id": "g7_L5", "code": "L5", "title": "國一 L5 課本", "drive_id": "1sd3pKu-IlBvDvO3xGKQpu-I5kkkauFQh", "local": "pdf/g7_L5.pdf"}, {"id": "g7_L6", "code": "L6", "title": "國一 L6 課本", "drive_id": "1TL8kDtykiW0n1k-sqEyzG2JPbOn4rrOu", "local": "pdf/g7_L6.pdf"}]}, "g8": {"label": "🟩 國二康軒（L1–L6）", "color": "#059669", "lessons": [{"id": "g8_L1", "code": "L1", "title": "國二 L1 課本", "drive_id": "1iTuT9bRqwfk1QQKPcYFSun0Z_mqq3l2o", "local": "pdf/g8_L1.pdf"}, {"id": "g8_L2", "code": "L2", "title": "國二 L2 課本", "drive_id": "1CNLjA6qD15OZFbKpkvaW7Aa7KrCkugV2", "local": "pdf/g8_L2.pdf"}, {"id": "g8_L3", "code": "L3", "title": "國二 L3 課本", "drive_id": "1QFyM46LAqsXZ98tAr5RlicXAaGvL5XSt", "local": "pdf/g8_L3.pdf"}, {"id": "g8_L4", "code": "L4", "title": "國二 L4 課本", "drive_id": "1HRQJrHfNaOSOxaBq56R3wTDISDdf-058", "local": "pdf/g8_L4.pdf"}, {"id": "g8_L5", "code": "L5", "title": "國二 L5 課本", "drive_id": "16AeZAaWO3_QV7Mn_0eKTHdGAapdxnMhs", "local": "pdf/g8_L5.pdf"}, {"id": "g8_L6", "code": "L6", "title": "國二 L6 課本", "drive_id": "1SrWiBn_-lNcyzE7df_hn124nk-VN5pTv", "local": "pdf/g8_L6.pdf"}]}, "g10": {"label": "🟧 高一三民（U01–U10）", "color": "#D97706", "lessons": [{"id": "g10_U01", "code": "U01", "title": "世界各地的開學日", "drive_id": "11tlk5kjlTuKoni64fuK-jW2KGM1rf_we", "local": "pdf/g10_U01.pdf", "unit_jump": "U01"}, {"id": "g10_U02", "code": "U02", "title": "寬恕的一課", "drive_id": "1TQx47A1fXMD-7PtxvaKoUrKJS8yofWZ2", "local": "pdf/g10_U02.pdf", "unit_jump": "U02"}, {"id": "g10_U03", "code": "U03", "title": "讓社會運作", "drive_id": "15QvlJJyfFxg0EHs9vM8KKBSJTHgGa6zW", "local": "pdf/g10_U03.pdf", "unit_jump": "U03"}, {"id": "g10_U04", "code": "U04", "title": "色彩斑斕的人生", "drive_id": "", "local": "pdf/g10_U04.pdf", "unit_jump": "U04"}, {"id": "g10_U05", "code": "U05", "title": "去睡覺！", "drive_id": "1k9e8uPqx3ikehlrL7j1Fm8ukwy427qRh", "local": "pdf/g10_U05.pdf", "unit_jump": "U05"}, {"id": "g10_U06", "code": "U06", "title": "塑膠的真實代價", "drive_id": "", "local": "pdf/g10_U06.pdf", "unit_jump": "U06"}, {"id": "g10_U07", "code": "U07", "title": "一點科學，許多魔法", "drive_id": "1fAYfSSdrygb_GxMxXKT2nGBctGJJOc8P", "local": "pdf/g10_U07.pdf", "unit_jump": "U07"}, {"id": "g10_U08", "code": "U08", "title": "各地的習俗與迷信", "drive_id": "1OHT75q9v9QnZ6c8dB9-YtlELhl0Xx-8I", "local": "pdf/g10_U08.pdf", "unit_jump": "U08"}, {"id": "g10_U09", "code": "U09", "title": "全世界對巧克力的愛戀", "drive_id": "1BndDCjc1GjlrQPn-ROPtnjFgWdqYAq2w", "local": "pdf/g10_U09.pdf", "unit_jump": "U09"}, {"id": "g10_U10", "code": "U10", "title": "名為法蘭肯斯坦的英雄", "drive_id": "16HHsMrBSUR2ANS64a1Zz4wj3tSZrNetp", "local": "pdf/g10_U10.pdf", "unit_jump": "U10"}]}, "g12": {"label": "🟣 高三解析英語", "color": "#7C3AED", "lessons": [{"id": "g12_NOV", "code": "11月號", "title": "常春藤解析英語 No.460", "drive_id": "1v35WurLzH2gSMcuiWRDSxXS1e-xobanc", "local": ""}]}};
+  var NETLIFY_BASE = 'https://miffy-english-studio-115.netlify.app/';
+  var currentGrade = 'g10';
+  var PIN_KEY = 'miffy_pinned_lessons_v1';
+
+  function getPins() {
+    try { return JSON.parse(localStorage.getItem(PIN_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function savePins(pins) {
+    try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (e) {}
+  }
+
+  function buildKamiUrl(lesson) {
+    if (lesson.drive_id) {
+      var state = encodeURIComponent(JSON.stringify({ ids: [lesson.drive_id], action: 'open' }));
+      return 'https://web.kamihq.com/web/viewer.html?source=open_with_google_drive&state=' + state;
+    }
+    if (lesson.local) {
+      return 'https://web.kamihq.com/web/viewer.html?file=' + encodeURIComponent(NETLIFY_BASE + lesson.local);
+    }
+    return 'https://web.kamihq.com/';
+  }
+
+  function buildPdfUrl(lesson) {
+    if (lesson.drive_id) {
+      return 'https://drive.google.com/file/d/' + lesson.drive_id + '/view';
+    }
+    return lesson.local || '#';
+  }
+
+  window.togglePinLesson = function(lessonId) {
+    var pins = getPins();
+    var idx = pins.indexOf(lessonId);
+    if (idx === -1) pins.unshift(lessonId);
+    else pins.splice(idx, 1);
+    savePins(pins);
+    renderKamiGrid();
+  };
+
+  window.selectKamiGrade = function(gradeKey) {
+    currentGrade = gradeKey;
+    document.querySelectorAll('.khub-grade-btn').forEach(function(b) {
+      var isAct = b.getAttribute('data-g') === gradeKey;
+      b.classList.toggle('active', isAct);
+      if (isAct) {
+        b.style.background = 'linear-gradient(135deg,#F59E0B,#DC2626)';
+        b.style.color = '#FFFFFF';
+        b.style.borderColor = '#F59E0B';
+      } else {
+        b.style.background = '#FFFFFF';
+        b.style.color = '#1E293B';
+        b.style.borderColor = '#CBD5E1';
+      }
+    });
+    renderKamiGrid();
+    // 同步切換下方主頁籤
+    var tabBtn = document.querySelector('.tabs button[onclick*="\'' + gradeKey + '\'"]');
+    if (tabBtn && typeof sw === 'function') {
+      sw(gradeKey, tabBtn);
+    }
+  };
+
+  function renderKamiGrid() {
+    var grid = document.getElementById('kami-lessons-grid');
+    if (!grid || !DATA[currentGrade]) return;
+    var pins = getPins();
+    var lessons = DATA[currentGrade].lessons.slice();
+    // Pinned lessons float to the front!
+    lessons.sort(function(a, b) {
+      var pa = pins.indexOf(a.id) !== -1 ? 0 : 1;
+      var pb = pins.indexOf(b.id) !== -1 ? 0 : 1;
+      return pa - pb;
+    });
+
+    var html = '';
+    lessons.forEach(function(item) {
+      var isPinned = pins.indexOf(item.id) !== -1;
+      var kamiHref = buildKamiUrl(item);
+      var pdfHref = buildPdfUrl(item);
+      var borderStyle = isPinned ? '2.5px solid #DC2626;background:#FEF2F2;' : '1.5px solid #E2E8F0;background:#FFFFFF;';
+      var pinLabel = isPinned ? '📌 本週進度' : '📌 釘選';
+      var pinBg = isPinned ? '#DC2626;color:#FFFFFF;' : '#F1F5F9;color:#475569;';
+
+      var jumpBtn = item.unit_jump
+        ? '<button onclick="jumpToUnitReading(\'' + item.unit_jump + '\')" style="background:#EFF6FF;color:#1D4ED8;border:1.5px solid #93C5FD;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:800;cursor:pointer;">⚡ 抓題</button>'
+        : '';
+
+      html +=
+        '<div style="border:' + borderStyle + 'border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,0.04);display:flex;flex-direction:column;gap:8px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+            '<div style="font-size:15px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+              '<span style="background:#065F46;color:#FEF08A;padding:2px 8px;border-radius:8px;font-size:12px;margin-right:6px;">' + item.code + '</span>' +
+              item.title +
+            '</div>' +
+            '<button onclick="togglePinLesson(\'' + item.id + '\')" style="background:' + pinBg + 'border:none;border-radius:999px;padding:3px 8px;font-size:11.5px;font-weight:800;cursor:pointer;flex-shrink:0;">' + pinLabel + '</button>' +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<a href="' + kamiHref + '" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;background:linear-gradient(135deg,#059669,#047857);color:#FFFFFF;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:900;box-shadow:0 2px 6px rgba(5,150,105,0.28);">🖍️ 用 Kami 開啟</a>' +
+            '<a href="' + pdfHref + '" target="_blank" rel="noopener" style="text-decoration:none;background:#FEF3C7;color:#92400E;border:1.5px solid #F59E0B;border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:800;">📄 PDF</a>' +
+            jumpBtn +
+          '</div>' +
+        '</div>';
+    });
+    grid.innerHTML = html;
+  }
+
+  window.toggleKamiHubBody = function(btn) {
+    var body = document.getElementById('kami-hub-body');
+    if (!body) return;
+    var hidden = body.style.display === 'none';
+    body.style.display = hidden ? 'block' : 'none';
+    btn.textContent = hidden ? '🔼 收合中控台' : '🔽 展開中控台';
+  };
+
+  // Timer Logic
+  var timerInt = null;
+  var remaining = 180;
+  function updateTimerUI() {
+    var el = document.getElementById('hub-timer-display');
+    if (!el) return;
+    var m = Math.floor(remaining / 60);
+    var s = remaining % 60;
+    el.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function playChime() {
+    try {
+      var ac = new (window.AudioContext || window.webkitAudioContext)();
+      var osc = ac.createOscillator();
+      var gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ac.currentTime);
+      gain.gain.setValueAtTime(0.25, ac.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.9);
+      osc.connect(gain); gain.connect(ac.destination);
+      osc.start(); osc.stop(ac.currentTime + 0.9);
+    } catch (e) {}
+  }
+  window.hubStartTimer = function(secs) {
+    if (timerInt) clearInterval(timerInt);
+    remaining = secs;
+    updateTimerUI();
+    timerInt = setInterval(function() {
+      remaining--;
+      updateTimerUI();
+      if (remaining <= 0) {
+        clearInterval(timerInt);
+        timerInt = null;
+        playChime();
+      }
+    }, 1000);
+  };
+  window.hubStopTimer = function() {
+    if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  };
+
+  // Random Seat Picker (1-40)
+  window.hubPickSeat = function() {
+    var el = document.getElementById('hub-seat-result');
+    if (!el) return;
+    var count = 0;
+    var roll = setInterval(function() {
+      el.textContent = (Math.floor(Math.random() * 40) + 1) + ' 號';
+      count++;
+      if (count > 10) {
+        clearInterval(roll);
+        var finalNum = Math.floor(Math.random() * 40) + 1;
+        el.textContent = '🎉 ' + finalNum + ' 號';
+      }
+    }, 55);
+  };
+
+  // Initial render
+  window.addEventListener('DOMContentLoaded', function() {
+    renderKamiGrid();
+  });
+  if (document.readyState !== 'loading') {
+    renderKamiGrid();
+  }
+})();
+</script>
+
+
