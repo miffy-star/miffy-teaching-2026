@@ -889,6 +889,212 @@ body {
 .hide-zh .zh-box { display: none !important; }
 .plain-text .para-en-box span[style*="background:"] { background: transparent !important; border: none !important; font-weight: 500 !important; }
 </style>
+
+<!-- XMAS_THEME_V2026 -->
+
+<style id="xmas-theme-style">
+/* ══════════════════════════════════════════════════════════
+   🎄 Miffy's English Studio 耶誕節慶動態主題 (Classroom-Safe)
+   ══════════════════════════════════════════════════════════ */
+/* 頂部串燈裝飾條 */
+.xmas-lights-bar {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  background: linear-gradient(180deg, #064E3B 0%, rgba(6,78,59,0) 100%);
+  overflow: hidden;
+  pointer-events: none;
+  margin-bottom: -8px;
+  z-index: 5;
+}
+.xmas-light-bulb {
+  width: 11px;
+  height: 15px;
+  border-radius: 50% 50% 60% 60%;
+  margin-top: 3px;
+  position: relative;
+  animation: xmasLightGlow 2.2s infinite ease-in-out alternate;
+}
+.xmas-light-bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 5px;
+  height: 4px;
+  background: #334155;
+  border-radius: 2px;
+}
+.xmas-light-bulb:nth-child(4n+1) { background: #EF4444; box-shadow: 0 0 10px #EF4444; animation-delay: 0s; }
+.xmas-light-bulb:nth-child(4n+2) { background: #FBBF24; box-shadow: 0 0 10px #FBBF24; animation-delay: 0.55s; }
+.xmas-light-bulb:nth-child(4n+3) { background: #34D399; box-shadow: 0 0 10px #34D399; animation-delay: 1.1s; }
+.xmas-light-bulb:nth-child(4n+4) { background: #60A5FA; box-shadow: 0 0 10px #60A5FA; animation-delay: 1.65s; }
+
+@keyframes xmasLightGlow {
+  0% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.85); }
+  100% { opacity: 1; transform: scale(1.08); filter: brightness(1.25); }
+}
+
+/* 動態聖誕樹動畫 */
+.xmas-tree-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.28));
+}
+.xmas-tree-stage:hover {
+  transform: scale(1.06) translateY(-2px);
+}
+.xmas-tree-boughs {
+  transform-origin: 90px 175px;
+  animation: xmasTreeSway 4.2s ease-in-out infinite;
+}
+@keyframes xmasTreeSway {
+  0%, 100% { transform: rotate(-1.3deg); }
+  50% { transform: rotate(1.3deg); }
+}
+.xmas-star-group {
+  transform-origin: 90px 24px;
+  animation: xmasStarPulse 2.4s ease-in-out infinite;
+}
+@keyframes xmasStarPulse {
+  0%, 100% { transform: scale(0.94) rotate(-4deg); filter: brightness(1); }
+  50% { transform: scale(1.12) rotate(4deg); filter: brightness(1.35); }
+}
+.xmas-garland {
+  animation: xmasGarlandFlow 3.5s linear infinite;
+}
+@keyframes xmasGarlandFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -26; }
+}
+.xmas-bulb {
+  animation: xmasBulbTwinkle 1.8s ease-in-out infinite alternate;
+}
+.xmas-bulb.b1 { animation-delay: 0s; }
+.xmas-bulb.b2 { animation-delay: 0.45s; }
+.xmas-bulb.b3 { animation-delay: 0.9s; }
+.xmas-bulb.b4 { animation-delay: 1.35s; }
+@keyframes xmasBulbTwinkle {
+  0% { opacity: 0.4; filter: brightness(0.8); }
+  100% { opacity: 1; filter: brightness(1.45) drop-shadow(0 0 5px #FFFBEB); }
+}
+
+/* 聖誕帽貼紙覆蓋在 Q 版明芬頭上 */
+.xmas-santa-hat {
+  position: absolute;
+  top: -22px;
+  right: -10px;
+  width: 68px;
+  height: 58px;
+  pointer-events: none;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.28));
+  animation: xmasHatBob 2.6s ease-in-out infinite;
+}
+@keyframes xmasHatBob {
+  0%, 100% { transform: rotate(14deg) translateY(0); }
+  50% { transform: rotate(19deg) translateY(-3px); }
+}
+
+/* 輕盈全站飄雪畫布（不擋字、不擋點擊） */
+#xmas-snow-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9990;
+  transition: opacity 0.4s ease;
+}
+body.xmas-snow-off #xmas-snow-canvas {
+  opacity: 0;
+  display: none;
+}
+
+/* 右下/左下懸浮迷你互動聖誕樹 */
+#xmas-corner-tree {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 9992;
+  background: rgba(6, 78, 59, 0.92);
+  backdrop-filter: blur(8px);
+  border: 2.5px solid #FBBF24;
+  border-radius: 18px;
+  padding: 6px 8px 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+#xmas-corner-tree:hover {
+  transform: translateY(-4px);
+}
+#xmas-corner-tree .xmas-tree-svg {
+  width: 72px;
+  height: 84px;
+}
+.xmas-corner-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #DC2626;
+  color: #FFFFFF;
+  border: 2px solid #FFFBEB;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.xmas-corner-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #FDE68A;
+  margin-top: -2px;
+  white-space: nowrap;
+}
+
+/* 點擊聖誕樹星光粒子 */
+.xmas-sparkle-pop {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 20px;
+  animation: xmasSparkleFly 0.95s ease-out forwards;
+}
+@keyframes xmasSparkleFly {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(160deg); }
+}
+
+/* 耶誕節慶分頁列配色 */
+.tabs.no-print {
+  background: linear-gradient(90deg, #064E3B 0%, #0F3D2E 50%, #7F1D1D 100%) !important;
+  border-bottom: 3px solid #F59E0B !important;
+}
+
+@media print {
+  #xmas-snow-canvas, #xmas-corner-tree, .xmas-lights-bar, .xmas-toggle-btn {
+    display: none !important;
+  }
+}
+</style>
+
 </head>
 <body style="background:#FFF8F0">
 
@@ -921,6 +1127,7 @@ body {
 <div id="bb-panel" style="background:#1A1A1A;padding:10px 20px;border-bottom:3px solid #E8A020;font-family:Nunito,sans-serif;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
   <span style="color:#E8A020;font-weight:900;font-size:15px;white-space:nowrap">⬛ 句構板書</span>
   <button onclick="bbOpen()" style="background:#E8A020;color:#1A1A1A;border:none;padding:8px 20px;font-weight:900;font-size:15px;cursor:pointer;font-family:Nunito,sans-serif">開啟 ▶</button>
+  <button class="xmas-toggle-btn" onclick="toggleXmasSnow(this)" style="margin-left:auto;background:linear-gradient(135deg,#065F46,#047857);color:#FEF3C7;border:1.5px solid #FBBF24;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13.5px;cursor:pointer;">❄️ 耶誕飄雪：開</button>
 </div>
 
 <div id="bb-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:10000;background:rgba(0,0,0,.9);align-items:stretch;justify-content:center;">
@@ -1138,22 +1345,118 @@ window.addEventListener('message', function(e){
 </script>
 
 
-<div class="hd" style="display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:24px 20px;background:linear-gradient(135deg,#fdf2f8 0%,#fce7f3 50%,#ede9fe 100%);border-bottom:4px solid #f472b6;">
+<div class="xmas-lights-bar no-print"><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span><span class="xmas-light-bulb"></span></div>
+<div class="hd" style="display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:26px 24px 24px;background:linear-gradient(135deg,#064E3B 0%,#0F3D2E 45%,#7F1D1D 100%);border-bottom:4px solid #F59E0B;box-shadow:0 8px 28px rgba(6,78,59,0.28);position:relative;overflow:hidden;">
+  <!-- Q 版明芬耶誕限定動態頭像 -->
   <div style="position:relative;display:inline-block;">
-    <img src="web_photos/chibi/avatar_01.png" data-frame1="web_photos/chibi/avatar_01.png" data-frame2="web_photos/chibi/happy_01.png" alt="" onerror="this.style.display='none'" style="width:130px;height:130px;border-radius:50%;border:4.5px solid #f472b6;box-shadow:0 8px 24px rgba(244,114,182,0.45);object-fit:cover;background:#fff;cursor:pointer;" class="chibi-sprite chibi-anim-wave">
+    <img src="web_photos/chibi/avatar_01.png" data-frame1="web_photos/chibi/avatar_01.png" data-frame2="web_photos/chibi/happy_01.png" alt="" onerror="this.style.display='none'" style="width:130px;height:130px;border-radius:50%;border:4.5px solid #FBBF24;box-shadow:0 0 0 4px rgba(220,38,38,0.45), 0 8px 24px rgba(0,0,0,0.35);object-fit:cover;background:#FFFBEB;cursor:pointer;color:transparent;" class="chibi-sprite chibi-anim-wave">
+    
+<svg class="xmas-santa-hat" viewBox="0 0 100 85" aria-hidden="true">
+  <path d="M16 62 C24 26, 56 12, 82 28 C68 38, 66 52, 74 62 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+  <rect x="10" y="57" width="70" height="16" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="85" cy="30" r="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+</svg>
+
   </div>
-  <div style="text-align:center;">
-    <h1 style="margin:0 0 6px 0;font-size:38px;color:#1E3A8A;font-weight:900;text-shadow:0 2px 8px rgba(30,58,138,0.12)">🎨 ✂️ Miffy's English Studio 🌿 ✨</h1>
-    <p style="margin:0 0 10px 0;font-size:22px;color:#92400E;font-weight:700">115 學年度第一學期 ▸ 649 字 ▸ 22 課 ＆ 常春藤解析英語大考衝刺</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:17px">
-      <span style="background:#dbeafe;color:#1e40af;padding:4px 12px;border-radius:14px;font-weight:800">🟦 國一南一 199字</span>
-      <span style="background:#dcfce7;color:#166534;padding:4px 12px;border-radius:14px;font-weight:800">🟩 國二康軒 233字</span>
-      <span style="background:#ccfbf1;color:#115e59;padding:4px 12px;border-radius:14px;font-weight:800">🟧 高一2班三民 217字</span>
-      <span style="background:#f3e8ff;color:#6b21a8;padding:4px 12px;border-radius:14px;font-weight:800">🟣 高三解析英語 11月號</span> <span style="background:#D1FAE5;color:#065F46;padding:4px 12px;border-radius:14px;font-weight:800;border:2px solid #6EE7B7">🏞️ 台江</span>
-      
-      <span style="background:#ffe4e6;color:#be123c;padding:4px 12px;border-radius:14px;font-weight:800">📻 輔導課</span>
+
+  <!-- 中央主標題與年級標籤 -->
+  <div style="text-align:center;z-index:2;">
+    <div style="display:inline-block;background:rgba(251,191,36,0.2);border:1.5px solid #FBBF24;color:#FDE68A;font-size:14px;font-weight:800;padding:3px 14px;border-radius:999px;margin-bottom:8px;letter-spacing:0.5px">🎄 Merry Christmas · 115-1 耶誕溫馨課堂限定版 ✨</div>
+    <h1 style="margin:0 0 6px 0;font-size:38px;color:#FFFBEB;font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,0.35)">🎄 Miffy's English Studio ❄️ ✨</h1>
+    <p style="margin:0 0 12px 0;font-size:21px;color:#FDE68A;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,0.3)">115 學年度第一學期 ▸ 649 字 ▸ 22 課 ＆ 常春藤解析英語大考衝刺</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:16px">
+      <span style="background:#EFF6FF;color:#1E40AF;padding:4px 12px;border-radius:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.18)">🟦 國一南一 199字</span>
+      <span style="background:#DCFCE7;color:#166534;padding:4px 12px;border-radius:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.18)">🟩 國二康軒 233字</span>
+      <span style="background:#FEF3C7;color:#92400E;padding:4px 12px;border-radius:14px;font-weight:800;border:2px solid #F59E0B;box-shadow:0 2px 6px rgba(0,0,0,0.18)">🟧 高一2班三民 217字</span>
+      <span style="background:#F3E8FF;color:#6B21A8;padding:4px 12px;border-radius:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.18)">🟣 高三解析英語 11月號</span>
+      <span style="background:#D1FAE5;color:#065F46;padding:4px 12px;border-radius:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.18)">🏞️ 台江</span>
+      <span style="background:#FFE4E6;color:#BE123C;padding:4px 12px;border-radius:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,0.18)">📻 輔導課</span>
     </div>
   </div>
+
+  <!-- 右側動畫動態聖誕樹 -->
+  
+<div class="xmas-tree-stage" onclick="triggerTreeSparkle(this)" title="點擊聖誕樹施放星光祝福">
+  <svg class="xmas-tree-svg" viewBox="0 0 180 210" width="136" height="158" aria-hidden="true">
+    <defs>
+      <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1"/>
+        <stop offset="45%" stop-color="#FBBF24" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pineTop" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34D399"/>
+        <stop offset="100%" stop-color="#047857"/>
+      </linearGradient>
+      <linearGradient id="pineMid" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#10B981"/>
+        <stop offset="100%" stop-color="#065F46"/>
+      </linearGradient>
+      <linearGradient id="pineBot" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#059669"/>
+        <stop offset="100%" stop-color="#064E3B"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Snow Ground -->
+    <ellipse cx="90" cy="196" rx="68" ry="9" fill="#FFFFFF" opacity="0.88"/>
+
+    <!-- Tree Trunk -->
+    <rect x="78" y="166" width="24" height="28" rx="4" fill="#78350F"/>
+    <rect x="82" y="166" width="6" height="28" fill="#92400E" opacity="0.6"/>
+
+    <!-- Gift Boxes under Tree -->
+    <g class="xmas-gifts">
+      <rect x="44" y="173" width="24" height="20" rx="3" fill="#DC2626"/>
+      <rect x="54" y="173" width="4" height="20" fill="#FDE047"/>
+      <rect x="44" y="181" width="24" height="4" fill="#FDE047"/>
+      <rect x="112" y="176" width="22" height="17" rx="3" fill="#2563EB"/>
+      <rect x="121" y="176" width="4" height="17" fill="#FBBF24"/>
+      <rect x="112" y="183" width="22" height="4" fill="#FBBF24"/>
+    </g>
+
+    <!-- Swaying Tree Body -->
+    <g class="xmas-tree-boughs">
+      <!-- Bottom Layer -->
+      <path d="M90 88 L26 172 Q90 184 154 172 Z" fill="url(#pineBot)"/>
+      <!-- Middle Layer -->
+      <path d="M90 56 L36 132 Q90 144 144 132 Z" fill="url(#pineMid)"/>
+      <!-- Top Layer -->
+      <path d="M90 28 L48 94 Q90 104 132 94 Z" fill="url(#pineTop)"/>
+
+      <!-- Snow Dusting on Boughs -->
+      <path d="M52 93 Q70 100 90 98 Q110 100 128 93" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+      <path d="M40 131 Q66 139 90 137 Q114 139 140 131" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+      <path d="M30 171 Q60 180 90 178 Q120 180 150 171" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+
+      <!-- Animated Golden Garlands -->
+      <path class="xmas-garland" d="M62 74 Q90 88 118 72" fill="none" stroke="#FDE047" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+      <path class="xmas-garland" d="M48 114 Q90 132 132 112" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 5"/>
+      <path class="xmas-garland" d="M36 154 Q90 174 144 152" fill="none" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 5"/>
+
+      <!-- Twinkling Ornaments / Fairy Bulbs -->
+      <circle class="xmas-bulb b1" cx="76" cy="68" r="5" fill="#EF4444"/>
+      <circle class="xmas-bulb b2" cx="104" cy="76" r="4.5" fill="#FDE047"/>
+      <circle class="xmas-bulb b3" cx="88" cy="92" r="5" fill="#38BDF8"/>
+      <circle class="xmas-bulb b4" cx="62" cy="112" r="5.5" fill="#F59E0B"/>
+      <circle class="xmas-bulb b1" cx="116" cy="114" r="5.5" fill="#EC4899"/>
+      <circle class="xmas-bulb b2" cx="90" cy="128" r="6" fill="#EF4444"/>
+      <circle class="xmas-bulb b3" cx="52" cy="154" r="6" fill="#FDE047"/>
+      <circle class="xmas-bulb b4" cx="82" cy="158" r="5.5" fill="#38BDF8"/>
+      <circle class="xmas-bulb b1" cx="108" cy="160" r="6" fill="#F59E0B"/>
+      <circle class="xmas-bulb b2" cx="132" cy="152" r="5.5" fill="#EF4444"/>
+      <circle class="xmas-bulb b3" cx="70" cy="140" r="4" fill="#FFFBEB"/>
+      <circle class="xmas-bulb b4" cx="112" cy="138" r="4" fill="#FFFBEB"/>
+    </g>
+
+    <!-- Glowing Topper Star -->
+    <g class="xmas-star-group">
+      <circle cx="90" cy="24" r="22" fill="url(#starGlow)" class="xmas-star-halo"/>
+      <polygon class="xmas-star" points="90,8 94.5,19 106,19.8 97,27.2 100,38.5 90,32 80,38.5 83,27.2 74,19.8 85.5,19" fill="#FDE047" stroke="#F59E0B" stroke-width="1.5"/>
+    </g>
+  </svg>
+</div>
+
 </div></div></div>
 <div class="tabs no-print" style="background:#1A1A1A;border-bottom:5px solid #E8A020">
 <button style="border-radius:0;font-weight:900;font-size:20px;padding:10px 18px;background:#2a2a2a;color:#FFF8F0;border-bottom:5px solid transparent" class="tab" onclick="sw('g7',this)">🟦 國一</button>
@@ -2326,7 +2629,7 @@ window.addEventListener('message', function(e){
 <div id="g10-full-reading-hub" style="margin:16px 0 32px;padding:4px">
   
   <!-- 置頂旗艦橫幅 -->
-  <div style="background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 55%,#1D4ED8 100%);border:3px solid #F59E0B;border-radius:18px;padding:20px 24px;margin-bottom:18px;box-shadow:0 6px 24px rgba(15,23,42,0.25);color:#FFFBEB;position:relative;overflow:hidden">
+  <div style="background:linear-gradient(135deg,#064E3B 0%,#0F5132 52%,#991B1B 100%);border:3px solid #FBBF24;border-radius:18px;padding:20px 24px;margin-bottom:18px;box-shadow:0 6px 24px rgba(15,23,42,0.25);color:#FFFBEB;position:relative;overflow:hidden">
     
     <!-- 背景裝飾光暈 -->
     <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(245,158,11,0.25) 0%,transparent 70%);border-radius:50%;pointer-events:none"></div>
