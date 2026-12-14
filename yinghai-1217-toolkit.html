@@ -83,6 +83,9 @@
             <a href="#col-sec-4" class="shrink-0 bg-teal-900/70 hover:bg-teal-900 text-teal-100 text-xs font-bold px-3 py-1.5 rounded-full border border-teal-600">
                 🌿 4. SEL 與網站
             </a>
+            <a href="#col-sec-5" class="shrink-0 bg-rose-600 hover:bg-rose-700 text-white text-xs font-black px-3 py-1.5 rounded-full border border-rose-400 shadow-sm">
+                💌 5. 暖心回饋牆
+            </a>
         </div>
     </header>
 
@@ -97,7 +100,7 @@
         </div>
 
         <!-- 5 Shelf Columns -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-start" id="padletColumnsRoot">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-start" id="padletColumnsRoot">
             <!-- Column 1 -->
             <div id="col-sec-1" class="scroll-mt-32 bg-stone-100 rounded-2xl p-3 border border-stone-200 space-y-3">
                 <div class="bg-teal-700 text-white p-3 rounded-xl font-black text-sm flex items-center justify-between">
@@ -130,7 +133,46 @@
                 <div class="space-y-3" id="col-cards-4"></div>
             </div>
 
+            <!-- Column 5: 給講師的暖心回饋牆 (即時同步 + 官方 Google 表單雙軌保存) -->
+            <div id="col-sec-5" class="scroll-mt-32 bg-rose-50/80 rounded-2xl p-3 border-2 border-rose-300 space-y-3 shadow-sm">
+                <div class="bg-rose-600 text-white p-3 rounded-xl font-black text-sm flex items-center justify-between gap-2">
+                    <span>💌 5. 給講師的暖心回饋牆</span>
+                    <button type="button" onclick="exportFeedbackCsv()" class="bg-white/20 hover:bg-white/30 text-white text-[10px] font-bold px-2 py-1 rounded-lg transition cursor-pointer shrink-0" title="將本場次留言匯出為 Excel/CSV 檔永久保存">
+                        <i class="fa-solid fa-download mr-0.5"></i> 匯出
+                    </button>
+                </div>
+
+                <!-- Permanent Google Form Card (100% 永久存檔至 Google 試算表) -->
+                <div class="bg-white p-3.5 rounded-xl border-2 border-rose-300 shadow-xs space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-block bg-rose-100 text-rose-800 text-[11px] font-black px-2 py-0.5 rounded">📋 官方表單 · 永久留存</span>
+                    </div>
+                    <h3 class="font-black text-sm text-rose-950">1 分鐘研習暖心回饋單 (Google 表單)</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">填寫後直接存檔至明芬老師的 Google 試算表，確保每一份建議與回饋 100% 送達不遺漏！</p>
+                    <a href="https://forms.gle/7DmWkdctrZwfmaC96" target="_blank" rel="noopener" class="w-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-black py-2.5 px-3 rounded-lg flex items-center justify-center gap-1.5 transition shadow-sm">
+                        <i class="fa-solid fa-paper-plane"></i> 開啟 Google 回饋表單 ➔
+                    </a>
+                </div>
+
+                <!-- Live Instant Feedback Wall Form -->
+                <form id="inlineFeedbackForm" onsubmit="submitInlineFeedback(event)" class="bg-white p-3.5 rounded-xl border border-amber-300 shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-amber-950">✨ 現場即時互動留言板</span>
+                        <span id="cloudSyncBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🟢 連線中</span>
+                    </div>
+                    <input id="fbAuthorInput" type="text" maxlength="30" placeholder="您的稱呼（例如：英文科 王老師，可留空）" class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 focus:border-rose-500 focus:outline-none bg-stone-50">
+                    <textarea id="fbContentInput" rows="3" required maxlength="500" placeholder="寫下今天最觸動您的收穫、想嘗試的點子或給明芬老師的話..." class="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 focus:border-rose-500 focus:outline-none bg-stone-50 resize-none"></textarea>
+                    <button id="fbSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white text-xs font-black py-2 px-3 rounded-lg transition shadow-sm cursor-pointer">
+                        💌 送出並即時貼上回饋牆
+                    </button>
+                    <div id="fbStatusMsg" class="hidden text-[11px] font-bold rounded-lg px-2.5 py-1.5"></div>
+                </form>
+
+                <!-- Live Feedback Notes List -->
+                <div class="space-y-2.5" id="col-cards-5"></div>
             </div>
+
+        </div>
     </main>
 
     <script>
@@ -366,9 +408,14 @@
         }
 
         async function initCloudSync() {
+            const syncBadge = document.getElementById('cloudSyncBadge');
             try {
                 const res = await fetch(`${SYNC_URL}/json?poll=1&since=all`, { cache: 'no-store' });
                 if (res.ok) {
+                    if (syncBadge) {
+                        syncBadge.textContent = '🟢 即時同步已連線';
+                        syncBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    }
                     const text = await res.text();
                     const lines = text.trim().split('\n').filter(Boolean);
                     for (const line of lines) {
@@ -380,7 +427,12 @@
                         } catch (e) {}
                     }
                 }
-            } catch (e) {}
+            } catch (e) {
+                if (syncBadge) {
+                    syncBadge.textContent = '🟡 離線模式（請改用上方 Google 表單）';
+                    syncBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                }
+            }
 
             try {
                 const es = new EventSource(`${SYNC_URL}/sse`);
@@ -395,51 +447,94 @@
             } catch (e) {}
         }
 
-        function submitInlineFeedback(ev) {
+        function showFeedbackStatus(type, msg) {
+            const el = document.getElementById('fbStatusMsg');
+            if (!el) return;
+            el.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+            if (type === 'ok') {
+                el.className = 'text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200';
+            } else if (type === 'loading') {
+                el.className = 'text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-amber-50 text-amber-800 border border-amber-200';
+            } else {
+                el.className = 'text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-rose-50 text-rose-800 border border-rose-200';
+            }
+            el.textContent = msg;
+        }
+
+        async function submitInlineFeedback(ev) {
             ev.preventDefault();
             const authorInput = document.getElementById('fbAuthorInput');
             const contentInput = document.getElementById('fbContentInput');
-            const author = (authorInput.value || '').trim() || '與會教師夥伴';
+            const submitBtn = document.getElementById('fbSubmitBtn');
+            const author = (authorInput.value || '').trim() || '瀛海教師夥伴';
             const content = (contentInput.value || '').trim();
             if (!content) return;
 
+            const timestamp = new Date().toLocaleString('zh-TW', { hour12: false });
             const newNote = {
                 id: 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 col: 5,
-                badge: '💌 教師回饋',
+                badge: `💌 教師回饋 · ${timestamp}`,
                 badgeColor: 'bg-rose-100 text-rose-800',
                 title: `💖 ${author}`,
                 desc: content
             };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = '⏳ 傳送中...';
+            }
+            showFeedbackStatus('loading', '⏳ 正在將您的回饋傳送至即時牆...');
+
+            let syncedOk = false;
+            try {
+                const res = await fetch(SYNC_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                    body: JSON.stringify({ op: 'upsert', senderId: MY_CLIENT_ID, card: newNote })
+                });
+                syncedOk = res.ok;
+            } catch (e) {
+                syncedOk = false;
+            }
 
             feedbackNotes.unshift(newNote);
             saveFeedbackNotes();
             renderFeedbackColumn();
             contentInput.value = '';
 
-            // Sync to live board via ntfy
-            try {
-                fetch(SYNC_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ op: 'upsert', senderId: MY_CLIENT_ID, card: newNote })
-                }).catch(() => {});
-            } catch (e) {}
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '💌 送出並即時貼上回饋牆';
+            }
 
-            // Also submit to Netlify Forms backend
-            try {
-                const body = new URLSearchParams({
-                    'form-name': 'yinghai-1217-feedback',
-                    'category': '教師文字回饋',
-                    'author': author,
-                    'content': content,
-                    'timestamp': new Date().toLocaleString('zh-TW')
-                });
-                fetch('/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: body.toString()
-                }).catch(() => {});
-            } catch (e) {}
+            if (syncedOk) {
+                showFeedbackStatus('ok', '✅ 已成功傳送並即時同步給全場與明芬老師！也歡迎點上方 Google 表單永久留存。');
+            } else {
+                showFeedbackStatus('err', '⚠️ 即時同步網路受限，已先保存在此裝置。為確保老師收到，請點上方「開啟 Google 回饋表單」填寫！');
+            }
+        }
+
+        function exportFeedbackCsv() {
+            const rows = [['時間/標籤', '稱呼', '回饋內容']];
+            feedbackNotes.forEach(n => {
+                if (n.id === 'c5-1') return;
+                rows.push([
+                    (n.badge || '').replace(/"/g, '""'),
+                    (n.title || '').replace(/"/g, '""'),
+                    (n.desc || '').replace(/"/g, '""')
+                ]);
+            });
+            if (rows.length === 1) {
+                alert('目前尚無教師留言可匯出。');
+                return;
+            }
+            const csv = '\uFEFF' + rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = '台南瀛海1217校內研習_教師回饋牆紀錄.csv';
+            a.click();
         }
 
                 function initToolkit() {
@@ -484,11 +579,5 @@
             }
         });
     </script>
-    <form name="yinghai-1217-feedback" data-netlify="true" hidden>
-        <input type="text" name="category">
-        <input type="text" name="author">
-        <textarea name="content"></textarea>
-        <input type="text" name="timestamp">
-    </form>
 </body>
 </html>
