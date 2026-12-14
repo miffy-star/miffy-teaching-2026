@@ -50,17 +50,89 @@
             justify-content: space-between;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-out;
-            transform: translateY(15px);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(16px) scale(0.992);
             padding: 1.4rem 3.8rem 3.9rem 3.8rem;
-            background-color: #fdfbf7;
+            background:
+                radial-gradient(circle at 8% 12%, rgba(251, 191, 36, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 92% 85%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #fefcf8 0%, #faf6ee 100%);
             overflow-y: auto;
         }
 
         .slide.active {
             opacity: 1;
             visibility: visible;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
+        }
+
+        /* Editorial Staggered Entrance for Active Slide Children */
+        @keyframes editorialFadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide.active .content-z > *:nth-child(1) { animation: editorialFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+        .slide.active .content-z > *:nth-child(2) { animation: editorialFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.11s both; }
+        .slide.active .content-z > *:nth-child(3) { animation: editorialFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+        .slide.active .content-z > *:nth-child(4) { animation: editorialFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+        .slide.active .content-z > *:nth-child(5) { animation: editorialFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+        .slide.active .content-z > *:nth-child(6) { animation: editorialFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+
+        /* Crown Edition Hero Styling (Slide 1) */
+        #slide-1 {
+            background:
+                radial-gradient(circle at 18% 20%, rgba(245, 158, 11, 0.16) 0%, transparent 44%),
+                radial-gradient(circle at 84% 24%, rgba(13, 148, 136, 0.15) 0%, transparent 46%),
+                radial-gradient(circle at 50% 88%, rgba(251, 146, 60, 0.12) 0%, transparent 48%),
+                linear-gradient(160deg, #fffdf9 0%, #f9f3e6 55%, #f2f9f7 100%);
+        }
+        .crown-frame {
+            position: absolute;
+            inset: 14px 18px 66px 18px;
+            border: 1.5px solid rgba(217, 119, 6, 0.28);
+            border-radius: 26px;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.55), inset 0 0 0 6px rgba(217, 119, 6, 0.14);
+        }
+        .crown-frame::before,
+        .crown-frame::after {
+            content: '✦';
+            position: absolute;
+            font-size: 13px;
+            color: rgba(180, 83, 9, 0.55);
+            background: #fdfaf3;
+            padding: 0 6px;
+        }
+        .crown-frame::before { top: -10px; left: 50%; transform: translateX(-50%); }
+        .crown-frame::after { bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .title-gold-shimmer {
+            background: linear-gradient(110deg, #0f3d3e 0%, #0f766e 28%, #b45309 48%, #f59e0b 55%, #0f766e 76%, #115e59 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShimmer 6.5s ease-in-out infinite;
+        }
+        .pearl-glass-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 250, 243, 0.84) 100%);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 28px -8px rgba(15, 118, 110, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .pearl-glass-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 18px 34px -10px rgba(180, 83, 9, 0.2), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #0d9488 0%, #d97706 55%, #f59e0b 100%) !important;
+            box-shadow: 0 0 10px rgba(217, 119, 6, 0.45);
         }
 
         /* Large & Uncropped Image Container for Senior Eyes */
@@ -73,10 +145,15 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            box-shadow: 0 10px 28px rgba(0,0,0,0.07);
+            box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(217, 119, 6, 0.12);
             border: 2px solid #efe8d3;
             cursor: zoom-in;
             min-height: 0;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .img-container:hover {
+            border-color: rgba(217, 119, 6, 0.45);
+            box-shadow: 0 18px 36px -8px rgba(180, 83, 9, 0.16);
         }
 
         .img-container > img {
@@ -402,44 +479,59 @@
          STAGE 1: 第一階段：啟航 ── 向外連結，看見世界 (0-30 min)
          ========================================== -->
 
-    <!-- Slide 1: 專案封面 (台南瀛海國際高中 校內教師研習) -->
+    <!-- Slide 1: 專案封面 (台南瀛海國際高中 校內教師研習 · 冠冕精裝版) -->
     <section class="slide active" id="slide-1">
-        <div class="content-z max-w-5xl mx-auto text-center my-auto flex flex-col items-center justify-center space-y-1.5 md:space-y-2 py-1">
-            <div class="stage-badge !mb-0 bg-amber-50 text-amber-900 border border-amber-300 shadow-sm">
-                <i class="fa-solid fa-graduation-cap text-lagoon-600"></i>
-                <span>台南瀛海國際高中 校內教師雙語跨域研習</span></div>
+        <!-- Champagne-Gold Filigree Crown Frame -->
+        <div class="crown-frame" aria-hidden="true"></div>
+
+        <div class="content-z max-w-5xl mx-auto text-center my-auto flex flex-col items-center justify-center space-y-1.5 md:space-y-2 py-1 relative z-10">
+            <!-- Royal Laurel Crest + Official Workshop Badge -->
+            <div class="flex items-center justify-center gap-2.5">
+                <svg class="w-7 h-7 text-amber-600 drop-shadow-xs hidden sm:block" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M22 27C14 25 8 18 8 9C11 11 13 14 14 18C14.5 13 17 9 21 6C19 12 19 19 22 27Z" fill="currentColor" opacity="0.85"/>
+                    <path d="M12 24C8 22 5 18 4 13C7 14 9 16 11 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <div class="stage-badge !mb-0 bg-gradient-to-r from-amber-50 via-white to-amber-50 text-amber-950 border-2 border-amber-400/80 shadow-md px-5 py-1.5">
+                    <i class="fa-solid fa-crown text-amber-600"></i>
+                    <span class="tracking-wide">台南瀛海國際高中 校內教師雙語跨域研習</span>
+                </div>
+                <svg class="w-7 h-7 text-amber-600 drop-shadow-xs hidden sm:block transform -scale-x-100" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M22 27C14 25 8 18 8 9C11 11 13 14 14 18C14.5 13 17 9 21 6C19 12 19 19 22 27Z" fill="currentColor" opacity="0.85"/>
+                    <path d="M12 24C8 22 5 18 4 13C7 14 9 16 11 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
             
             <div class="my-1 flex flex-col items-center">
-                <div class="inline-flex items-center gap-1.5 text-xs font-black tracking-widest uppercase text-amber-900 bg-amber-100/90 px-3.5 py-0.5 rounded-full border border-amber-300 mb-1 shadow-2xs">
-                    <span>🦪</span> <span>研習主題 KEYNOTE TITLE</span>
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-black tracking-[0.22em] uppercase text-amber-900 bg-gradient-to-r from-amber-100/90 via-yellow-50 to-amber-100/90 px-4 py-0.5 rounded-full border border-amber-300 mb-1.5 shadow-xs">
+                    <span>✦</span> <span>YINGHAI FACULTY KEYNOTE · 研習主題</span> <span>✦</span>
                 </div>
-                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] font-black tracking-tight leading-none text-slate-900 drop-shadow-sm">
-                    <span class="bg-gradient-to-r from-teal-950 via-lagoon-800 to-amber-700 bg-clip-text text-transparent">The World Is Your Oyster</span>
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-[5.1rem] font-black tracking-tight leading-none drop-shadow-sm font-quote">
+                    <span class="title-gold-shimmer">The World Is Your Oyster</span>
                 </h1>
-                <p class="text-slate-700 text-base md:text-xl font-extrabold mt-1.5 tracking-wide">從七股潟湖到世界的教育旅程 · 把世界帶進教室</p>
+                <p class="text-slate-700 text-base md:text-xl font-extrabold mt-2 tracking-wide">從七股潟湖到世界的教育旅程 · 把世界帶進教室</p>
             </div>
-            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-100 via-orange-50 to-teal-50 border-2 border-amber-300 px-5 py-2 rounded-full shadow-sm text-sm md:text-base font-black text-amber-950 mb-1">
+            <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-100/90 via-white to-teal-50/90 border-2 border-amber-300/90 px-5 py-2 rounded-full shadow-md text-sm md:text-base font-black text-amber-950 mb-1 backdrop-blur-sm">
                 <span>🦪 <b>Title Insight 核心啟發</b>：<i>"撬開粗礪的泥灘蚵殼，孩子就是那顆璀璨發光的珍珠。"</i></span>
             </div>
 
-            <!-- The 3 Oyster Insights (簡潔精緻三欄卡片：莎翁 ✕ 台南 ✕ 珍珠) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 w-full max-w-4xl text-center my-2">
+            <!-- The 3 Oyster Insights (冠冕毛玻璃三欄卡片：莎翁 ✕ 台南 ✕ 珍珠) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 w-full max-w-4xl text-center my-2">
                 <!-- Card 1: 莎翁名句 -->
-                <div class="p-3 bg-white/95 rounded-2xl border-2 border-amber-300 shadow-sm flex flex-col items-center hover:scale-[1.02] transition">
+                <div class="p-3.5 pearl-glass-card rounded-2xl border-2 border-amber-300/80 flex flex-col items-center">
                     <span class="text-3xl mb-1">🦪</span>
                     <h4 class="text-base font-black text-amber-900">莎翁名言</h4>
                     <p class="text-xs text-slate-700 font-bold mt-0.5 font-serif italic">《The Merry Wives of Windsor》</p>
                     <span class="text-xs text-amber-800 font-bold mt-1">英語是航向世界的溝通之劍</span>
                 </div>
                 <!-- Card 2: 家鄉台南 -->
-                <div class="p-3 bg-white/95 rounded-2xl border-2 border-teal-300 shadow-sm flex flex-col items-center hover:scale-[1.02] transition">
+                <div class="p-3.5 pearl-glass-card rounded-2xl border-2 border-teal-300/80 flex flex-col items-center">
                     <span class="text-3xl mb-1">🌊</span>
                     <h4 class="text-base font-black text-teal-900">家鄉台南</h4>
                     <p class="text-xs text-slate-700 font-bold mt-0.5">七股潟湖 · 蚵田泥灘</p>
                     <span class="text-xs text-teal-800 font-bold mt-1">深扎家鄉泥土，才有自信底氣</span>
                 </div>
                 <!-- Card 3: 淬鍊成珠 -->
-                <div class="p-3 bg-white/95 rounded-2xl border-2 border-rose-300 shadow-sm flex flex-col items-center hover:scale-[1.02] transition">
+                <div class="p-3.5 pearl-glass-card rounded-2xl border-2 border-rose-300/80 flex flex-col items-center">
                     <span class="text-3xl mb-1">💎</span>
                     <h4 class="text-base font-black text-rose-900">牡蠣淬鍊成珍珠</h4>
                     <p class="text-xs text-slate-700 font-bold mt-0.5 font-serif italic">Turning Oysters into Pearls</p>
@@ -452,8 +544,8 @@
             </p>
             
             <div class="pt-1 flex flex-col items-center space-y-1.5">
-                <div class="inline-flex items-center gap-3 bg-white/95 px-5 py-1.5 rounded-full border-2 border-coral-300 shadow-sm">
-                    <img src="web_photos/chibi/exp_18.png" data-frame1="web_photos/chibi/exp_18.png" data-frame2="web_photos/chibi/exp_05.png" alt="" onerror="this.style.display='none'" data-chibi-slot="slide-1" onclick="openChibiPicker(this)" class="w-12 h-12 md:w-14 md:h-14 object-contain drop-shadow-sm cursor-pointer chibi-anim-wave chibi-sprite">
+                <div class="inline-flex items-center gap-3 bg-white/95 backdrop-blur-md px-6 py-1.5 rounded-full border-2 border-amber-400/80 shadow-md ring-4 ring-amber-100/60">
+                    <img src="web_photos/chibi/exp_18.png" data-frame1="web_photos/chibi/exp_18.png" data-frame2="web_photos/chibi/exp_05.png" alt="" onerror="this.style.display='none'" style="color:transparent" data-chibi-slot="slide-1" onclick="openChibiPicker(this)" class="w-12 h-12 md:w-14 md:h-14 object-contain drop-shadow-sm cursor-pointer chibi-anim-wave chibi-sprite">
                     <p class="text-xl md:text-2xl font-black text-slate-800 whitespace-nowrap">
                         講師：台南瀛海國際高中 林明芬老師
                     </p>
@@ -463,7 +555,7 @@
                 </p>
             </div>
 
-            <div class="inline-flex items-center gap-2 bg-sand-100 px-5 py-1.5 rounded-full border border-sand-300 text-slate-800 font-bold text-xs md:text-sm shadow-xs">
+            <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur-sm px-5 py-1.5 rounded-full border border-amber-300/80 text-slate-800 font-bold text-xs md:text-sm shadow-sm">
                 <i class="fa-solid fa-calendar-day text-amber-600"></i>
                 <span>日期：115/12/17 (四) | 時間：10:10-12:05 | 地點：瀛新樓2樓校史室</span>
             </div>
