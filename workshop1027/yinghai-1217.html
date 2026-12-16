@@ -538,106 +538,11 @@
             backdrop-filter: blur(8px);
         }
 
-        /* Miffy Companion & Teleprompter Widget (Every Slide) */
-        #miffyCompanionWidget {
-            position: fixed;
-            right: 18px;
-            bottom: 70px;
-            z-index: 65;
-            display: flex;
-            align-items: flex-end;
-            gap: 10px;
-            pointer-events: none;
-        }
-        #miffyCompanionWidget > * {
-            pointer-events: auto;
-        }
-        .miffy-prompter-bubble {
-            max-width: 310px;
-            background: linear-gradient(155deg, rgba(255, 253, 248, 0.96) 0%, rgba(254, 249, 235, 0.94) 100%);
-            backdrop-filter: blur(14px);
-            border: 2px solid rgba(217, 119, 6, 0.55);
-            border-radius: 20px 20px 6px 20px;
-            box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.22), 0 0 0 3px rgba(251, 191, 36, 0.15);
-            padding: 10px 14px;
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-origin: bottom right;
-        }
-        .miffy-prompter-bubble.collapsed {
-            opacity: 0;
-            transform: scale(0.85) translateY(10px);
-            pointer-events: none;
-            display: none;
-        }
-        @keyframes miffyFloatGentle {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(1.5deg); }
-        }
-        .miffy-companion-avatar {
-            width: 88px;
-            height: 88px;
-            position: relative;
-            cursor: pointer;
-            transition: transform 0.25s ease;
-            animation: miffyFloatGentle 3s ease-in-out infinite;
-        }
-        .miffy-companion-avatar:hover {
-            transform: scale(1.08);
-        }
-        @media (max-width: 768px) {
-            #miffyCompanionWidget { right: 10px; bottom: 64px; }
-            .miffy-prompter-bubble { max-width: 225px; padding: 8px 10px; }
-            .miffy-companion-avatar { width: 68px; height: 68px; }
-        }
-
-    </style>
+        </style>
 </head>
 <body class="font-sans antialiased selection:bg-coral-400 selection:text-white">
     <!-- Shimmering Pearl & Gold Sparkle Background Canvas -->
     <canvas id="pearlSparkleCanvas" aria-hidden="true"></canvas>
-
-    <!-- Persistent Adorable Q-Version Teacher Miffy Companion & Teleprompter (每頁出現＋題詞人) -->
-    <div id="miffyCompanionWidget">
-        <!-- Speech Bubble Teleprompter -->
-        <div id="miffyPrompterBubble" class="miffy-prompter-bubble">
-            <div class="flex items-center justify-between gap-2 mb-1 border-b border-amber-200/80 pb-1">
-                <span id="miffyPrompterTag" class="text-[10px] font-black text-amber-800 tracking-wide flex items-center gap-1">
-                    <span>✨</span> <span>第 01 頁 · 開場題詞</span>
-                </span>
-                <div class="flex items-center gap-1">
-                    <button type="button" onclick="cycleMiffyCompanionPose()" class="text-[10px] font-bold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 px-1.5 py-0.5 rounded-md border border-teal-200 cursor-pointer transition" title="幫 Q 版明芬換個可愛姿勢">
-                        換姿勢
-                    </button>
-                    <button type="button" onclick="toggleMiffyPrompter()" class="text-[10px] font-bold text-slate-500 hover:text-rose-600 bg-white/80 px-1.5 py-0.5 rounded-md border border-slate-200 cursor-pointer transition" title="暫時收合題詞泡泡 (快捷鍵 M)">
-                        收合
-                    </button>
-                </div>
-            </div>
-            <p id="miffyPrompterText" class="text-xs md:text-[13px] font-bold text-slate-800 leading-relaxed m-0">
-                歡迎各位瀛海夥伴！今天我想用一句莎翁名言，分享我們怎麼從七股蚵殼裡，陪孩子長出看世界的底氣。
-            </p>
-        </div>
-
-        <!-- Cute Animated Q-Version Teacher Miffy Avatar -->
-        <div class="miffy-companion-avatar flex flex-col items-center" onclick="toggleMiffyPrompter()" title="點擊明芬老師展開／收合題詞泡泡 (快捷鍵 M)">
-            <div class="w-full h-full rounded-full bg-gradient-to-tr from-amber-300 via-white to-teal-300 p-1 shadow-xl ring-2 ring-amber-400/70 flex items-center justify-center overflow-hidden">
-                <div class="w-full h-full rounded-full bg-white/95 flex items-center justify-center overflow-hidden">
-                    <img id="miffyCompanionImg"
-                         src="web_photos/chibi/crown_01.png"
-                         data-frame1="web_photos/chibi/crown_01.png"
-                         data-frame2="web_photos/chibi/crown_09.png"
-                         alt=""
-                         onerror="this.style.display='none'"
-                         style="color:transparent"
-                         class="w-[92%] h-[92%] object-contain chibi-sprite">
-                </div>
-            </div>
-            <span class="mt-[-10px] z-10 bg-gradient-to-r from-amber-600 to-teal-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-md border border-amber-200 whitespace-nowrap">
-                👩‍🏫 明芬題詞人
-            </span>
-        </div>
-    </div>
-
 
     <!-- Top Progress Bar -->
     <div class="progress-bar-container">
@@ -4112,7 +4017,6 @@
                 if (progressBar) progressBar.style.width = progressPercent + "%";
                 if (typeof clearAnnotations === 'function') clearAnnotations();
                 if (typeof updatePacingBadge === 'function') updatePacingBadge(currentSlide);
-                if (typeof updateMiffyCompanion === 'function') updateMiffyCompanion(currentSlide);
             }
 
             let isNavigating = false;
@@ -5089,117 +4993,7 @@
             requestAnimationFrame(draw);
         })();
 
-        // =========================================================
-        // 2. Miffy Adorable Q-Version Companion & 32-Slide Teleprompter
-        // =========================================================
-        const MIFFY_POSES = [
-            ['web_photos/chibi/crown_01.png', 'web_photos/chibi/crown_09.png'],
-            ['web_photos/chibi/crown_02.png', 'web_photos/chibi/crown_16.png'],
-            ['web_photos/chibi/crown_03.png', 'web_photos/chibi/crown_15.png'],
-            ['web_photos/chibi/crown_04.png', 'web_photos/chibi/crown_05.png'],
-            ['web_photos/chibi/crown_06.png', 'web_photos/chibi/crown_14.png'],
-            ['web_photos/chibi/crown_07.png', 'web_photos/chibi/crown_12.png'],
-            ['web_photos/chibi/crown_08.png', 'web_photos/chibi/crown_11.png'],
-            ['web_photos/chibi/crown_13.png', 'web_photos/chibi/crown_10.png']
-        ];
-
-        const MIFFY_PROMPTER_CUES = [
-            { tag: "開場破題", text: "歡迎各位瀛海夥伴！今天我想用莎翁名言，分享我們怎麼從七股泥灘蚵殼裡，陪孩子長出看世界的底氣。" },
-            { tag: "全場導航", text: "先給大家看全景地圖：兩條軸線——空間從在地走到國際，工具從紙本 QR 進化到自建教學網站。" },
-            { tag: "核心理念", text: "雙語不是拋棄母語，而是 Glocalization：唯有先認識自己腳下的土地，孩子站到世界舞台才會有故事可說。" },
-            { tag: "講師故事", text: "回顧這五年，每次跳出舒適圈、包括赴新加坡進修，都是在向學生示範：老師自己也在勇敢學習。" },
-            { tag: "在地外交 V1", text: "2021 馬公高中來訪是我跨校雙語交流的起點——當學生為了招待外賓而開口，英文立刻有了真實溫度。" },
-            { tag: "七股走讀 1/4", text: "把教室搬到七股潟湖！讓孩子親眼看見家鄉的蚵田，原來課本裡的生態單字就在自己生活裡。" },
-            { tag: "七股走讀 2/4", text: "親手搭蚵架、串蚵殼的五感體驗，讓原本英文學習動機較低的孩子，也能自信地擔任實作小老師。" },
-            { tag: "七股走讀 3/4", text: "這份學習單設計了雙語詞彙鷹架與翻譯挑戰，讓不同程度的學生都能寫出屬於自己的七股導覽詞。" },
-            { tag: "七股走讀 4/4", text: "別忘了儀式感！頒獎典禮上孩子領到「莎士比亞獎」時的笑容，就是他們愛上英語表達的開始。" },
-            { tag: "跨國線上發表", text: "從在地延伸到全球議題：2022 年底我們帶孩子把難民關懷做成雙語簡報，跨國連線向世界發聲。" },
-            { tag: "安順踏查 1/4", text: "為了迎接美國高中生，老師先走一遍安順鹽場踏查踩點——好的走讀設計，都藏在行前的用心裡。" },
-            { tag: "台美交流 2/4", text: "花美男來了！實體交流當天不用老師催，孩子自然為了跟美國朋友聊天，把所學英文全部掏出來用。" },
-            { tag: "府城晚宴 3/4", text: "用台南最驕傲的府城甜味迎賓，再銜接隔天的鹽場尋寶總部，美食與遊戲是最棒的破冰催化劑。" },
-            { tag: "單字尋寶 4/4", text: "校園與社區單字尋寶謎紙（等下百寶箱可直接下載公版！），直接替換單字就能讓全班跑起來背單字。" },
-            { tag: "跨域 V1 番茄", text: "進入第二階段跨域共創！一顆番茄串起五個學科，打破分科界線，讓學生看見知識在真實世界是相連的。" },
-            { tag: "美妝大聯盟 I", text: "113 學年我們從九科收斂成六科美妝大聯盟，透過跨科共備，把學生最愛的美妝話題變成深度探究課。" },
-            { tag: "美妝大聯盟 II", text: "英文科三部曲帶孩子反思容貌焦慮，更跨國與美國康州、馬來西亞交流，讓美學討論多了一份國際視野。" },
-            { tag: "化學與手工書", text: "結合化學成分分析與立體手工書製作，文組理組學生各展所長，做出一本會捨不得丟掉的學習歷程。" },
-            { tag: "美研院實作", text: "走進臺灣美研院實地參訪手作，把抽象的課堂概念變成親手調配的作品，這就是最迷人的素養導向。" },
-            { tag: "SDGs 成果海報", text: "這張國教署計畫成果海報，見證了孩子如何從「愛自己」一步步走向「永續之美」的全球公民視野。" },
-            { tag: "跨域 V3 可可", text: "114 學年壓軸《巧克力派對》！數學期望值、化學熔點、家政手作、英文寫作，四科夢幻團隊聯手出擊。" },
-            { tag: "巧克力實作", text: "5/29 實作大會現場香氣四溢，孩子一邊做雷神巧克力、一邊完成雙語立體書，學習真的可以很幸福。" },
-            { tag: "離線實驗室", text: "為了讓成果可長久留存並方便展示，我們把四科內容整合成《可可創新實驗室》網站，隨時都能點開複習。" },
-            { tag: "KWL 思辨視覺化", text: "回到日常課堂第三階段：用 KWL 閱讀策略小海報把思考過程畫出來，也是學生最棒的學習歷程素材。" },
-            { tag: "抱怨男友寫作", text: "文法也能超爆笑！用王心凌《一律建議分手吧》結合 ChatGPT 提問，讓高二生寫出最有感情的抱怨信。" },
-            { tag: "情境試算表", text: "透過共編試算表彼此觀摩回信，學生為了讓同學看懂自己的笑點，反而更在意句型精準度與字彙運用。" },
-            { tag: "B3U2 與 SEL", text: "當社群媒體遇上 SEL：課本談論網路焦慮，我們不只教單字，更陪青春期孩子練習幫自己的情緒降溫。" },
-            { tag: "10/14 觀摩課", text: "2025.10.14 全英計畫教學觀摩日實況——用全英語聊內心脆弱，孩子其實比我們想像中更願意敞開心扉。" },
-            { tag: "SEL 實體學習單", text: "這套情緒溫度計與 Feelings Wheel 學習單（百寶箱裡也有！），只要課前 3 分鐘就能溫暖啟動一堂課。" },
-            { tag: "立體掌舵手工書", text: "孩子親手做出的兩腳釘船舵海報，象徵「做自己情緒的舵手」，這份作品連觀摩教授都讚嘆不已。" },
-            { tag: "數位能力進化", text: "最後來到數位賦能！從一開始的紙本 QR Code，到現在自建班級網站與互動網頁，科技讓好理念走得更遠。" },
-            { tag: "結語與百寶箱", text: "謝謝校內夥伴的聆聽！右邊 QR Code 帶走全部可編輯 Word 教材，左邊回饋單歡迎留下您的想法與靈感 💖" }
-        ];
-
-        let miffyPoseIdx = 0;
-        let miffyPrompterOpen = true;
-
-        function setMiffyPose(idx) {
-            const img = document.getElementById('miffyCompanionImg');
-            if (!img) return;
-            const pair = MIFFY_POSES[idx % MIFFY_POSES.length];
-            img.setAttribute('data-frame1', pair[0]);
-            img.setAttribute('data-frame2', pair[1]);
-            img.src = pair[0];
-        }
-
-        function updateMiffyCompanion(slideIndex) {
-            const cue = MIFFY_PROMPTER_CUES[slideIndex] || {
-                tag: "講解提示",
-                text: "放慢語速、微笑環視夥伴，分享這頁背後最讓您感動的課堂小故事！"
-            };
-            const tagEl = document.getElementById('miffyPrompterTag');
-            const textEl = document.getElementById('miffyPrompterText');
-            const numStr = String(slideIndex + 1).padStart(2, '0');
-            if (tagEl) tagEl.innerHTML = `<span>✨</span> <span>第 ${numStr} 頁 · ${cue.tag}</span>`;
-            if (textEl) textEl.textContent = cue.text;
-
-            // Automatically rotate cute Miffy pose smoothly by stage
-            const stagePose = Math.floor(slideIndex / 4) % MIFFY_POSES.length;
-            miffyPoseIdx = stagePose;
-            setMiffyPose(miffyPoseIdx);
-        }
-
-        function toggleMiffyPrompter() {
-            const bubble = document.getElementById('miffyPrompterBubble');
-            if (!bubble) return;
-            miffyPrompterOpen = !miffyPrompterOpen;
-            if (miffyPrompterOpen) {
-                bubble.classList.remove('collapsed');
-            } else {
-                bubble.classList.add('collapsed');
-            }
-        }
-
-        function cycleMiffyCompanionPose() {
-            miffyPoseIdx = (miffyPoseIdx + 1) % MIFFY_POSES.length;
-            setMiffyPose(miffyPoseIdx);
-        }
-
-        window.updateMiffyCompanion = updateMiffyCompanion;
-        window.toggleMiffyPrompter = toggleMiffyPrompter;
-        window.cycleMiffyCompanionPose = cycleMiffyCompanionPose;
-
-        // Keyboard shortcut 'M' to toggle Miffy Teleprompter bubble
-        document.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-            if (e.key === 'm' || e.key === 'M') {
-                e.preventDefault();
-                toggleMiffyPrompter();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-            updateMiffyCompanion(0);
-        });
-    </script>
+        </script>
 
 </body>
 </html>
